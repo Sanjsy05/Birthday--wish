@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday Surprise ❤️🏹</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Arial,sans-serif;color:white;background:radial-gradient(circle,#4b176d,#19062d 50%,#05000d)}
+.scene{position:relative;width:100vw;height:100vh;overflow:hidden}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:white;animation:twinkle 1.8s infinite alternate}
+@keyframes twinkle{from{opacity:.2}to{opacity:1;box-shadow:0 0 8px white}}
+.moon{position:absolute;top:7vh;right:9vw;width:90px;height:90px;border-radius:50%;background:#fff5c7;box-shadow:0 0 35px #fff5c7}
+.instruction{position:absolute;z-index:10;top:6vh;width:100%;text-align:center;padding:0 15px}
+.instruction h1{font-size:clamp(26px,4vw,44px);text-shadow:0 0 20px #ff4081}
+.instruction p{font-size:clamp(15px,2vw,20px)}
+.archer{position:absolute;z-index:8;left:14vw;bottom:16vh;width:190px;height:330px}
+.head{position:absolute;left:65px;top:5px;width:55px;height:55px;border-radius:50%;background:#171717}
+.body{position:absolute;left:62px;top:60px;width:62px;height:125px;border-radius:30px 30px 12px 12px;background:#111}
+.arm{position:absolute;top:72px;width:20px;height:105px;border-radius:12px;background:#111}
+.arm.left{left:30px;transform:rotate(42deg)}.arm.right{left:122px;transform:rotate(-62deg)}
+.leg{position:absolute;top:175px;width:24px;height:120px;border-radius:15px;background:#111}
+.leg.left{left:61px;transform:rotate(12deg)}.leg.right{left:102px;transform:rotate(-12deg)}
+.bow{position:absolute;left:124px;top:48px;width:95px;height:225px;border-right:6px solid #c58b45;border-radius:50%}
+.string{position:absolute;left:127px;top:48px;width:2px;height:225px;background:#eee}
+.arrow{position:absolute;z-index:30;width:85px;height:5px;border-radius:5px;background:#eee;transform-origin:left center;transition:all 1.25s cubic-bezier(.2,.8,.2,1)}
+.arrow:after{content:"";position:absolute;right:-12px;top:-6px;border-left:15px solid #eee;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.target{position:absolute;z-index:6;right:14vw;top:36vh;width:clamp(125px,16vw,175px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ff1744 0 20%,white 21% 38%,#ff1744 39% 56%,white 57% 73%,#ff1744 74%);box-shadow:0 0 30px rgba(255,23,68,.8);animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.heart{position:absolute;z-index:7;right:calc(14vw + 5.2%);top:calc(36vh + 5.2vw);font-size:clamp(38px,5vw,58px);pointer-events:none}
+.shoot{position:absolute;z-index:40;left:50%;bottom:5vh;transform:translateX(-50%);border:2px solid #ff4081;border-radius:35px;padding:15px 30px;background:#35102f;color:white;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 0 20px #ff4081}
+.success{position:absolute;z-index:60;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;background:rgba(12,0,25,.82);opacity:0;visibility:hidden;transition:opacity 1s}
+.success.show{opacity:1;visibility:visible}.success h1{font-size:clamp(38px,7vw,72px);color:#ffeb3b;text-shadow:0 0 15px white,0 0 40px #ff4081}.success h2{font-size:clamp(25px,4vw,40px)}.success p{font-size:clamp(17px,2.5vw,23px);line-height:1.6}
+.firework{position:absolute;z-index:70;width:7px;height:7px;border-radius:50%;animation:burst 1.4s ease-out forwards}
+@keyframes burst{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
+.ground{position:absolute;z-index:1;bottom:0;width:100%;height:17vh;background:linear-gradient(#173318,#050c06)}
+@media(max-width:700px){.archer{left:2vw;transform:scale(.72);transform-origin:bottom left}.target{right:7vw}.shoot{font-size:16px;padding:13px 22px}}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+<div class="star" style="left:8%;top:18%"></div><div class="star" style="left:20%;top:10%"></div>
+<div class="star" style="left:34%;top:23%"></div><div class="star" style="left:52%;top:13%"></div>
+<div class="star" style="left:70%;top:22%"></div><div class="star" style="left:87%;top:15%"></div>
+<div class="star" style="left:93%;top:35%"></div>
+<div class="moon"></div>
+<div class="instruction"><h1>🏹 A Special Birthday Surprise</h1><p>A special heart is waiting for you...</p></div>
+<div class="archer" id="archer"><div class="head"></div><div class="body"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div><div class="bow"></div><div class="string"></div></div>
+<div class="arrow" id="arrow"></div><div class="target" id="target"></div><div class="heart">❤️</div>
+<button class="shoot" id="shoot">🏹 SHOOT THE ARROW</button>
+<div class="success" id="success"><h1>❤️ Nischitha Gowda ❤️</h1><h2>🎉 HAPPY BIRTHDAY 🎂</h2><p>The arrow found its target...<br><br>Just like my heart found someone special. ❤️</p></div>
+<div class="ground"></div>
+</div>
+<script>
+const scene=document.getElementById("scene"),archer=document.getElementById("archer"),arrow=document.getElementById("arrow"),target=document.getElementById("target"),button=document.getElementById("shoot"),success=document.getElementById("success");
+let shot=false;
+function placeArrow(){
+ const s=scene.getBoundingClientRect(),a=archer.getBoundingClientRect();
+ arrow.style.left=(a.left-s.left+a.width*.73)+"px";
+ arrow.style.top=(a.top-s.top+a.height*.43)+"px";
+ arrow.style.width="85px"; arrow.style.transform="rotate(0deg)";
+}
+placeArrow(); addEventListener("resize",placeArrow);
+button.onclick=function(){
+ if(shot)return; shot=true; button.style.display="none";
+ const s=scene.getBoundingClientRect(),a=archer.getBoundingClientRect(),t=target.getBoundingClientRect();
+ const sx=a.left-s.left+a.width*.73,sy=a.top-s.top+a.height*.43;
+ const ex=t.left-s.left+t.width/2,ey=t.top-s.top+t.height/2;
+ const dx=ex-sx,dy=ey-sy,d=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)*180/Math.PI;
+ arrow.style.left=sx+"px";arrow.style.top=sy+"px";
+ requestAnimationFrame(()=>{arrow.style.width=d+"px";arrow.style.transform="rotate("+ang+"deg)"});
+ setTimeout(()=>{target.style.animation="none";target.style.transform="scale(1.25)";target.innerHTML="💥";target.style.display="flex";target.style.alignItems="center";target.style.justifyContent="center";fireworks()},1300);
+ setTimeout(()=>success.classList.add("show"),2000);
+};
+function fireworks(){for(let i=0;i<100;i++){let f=document.createElement("div");f.className="firework";f.style.left=(20+Math.random()*60)+"vw";f.style.top=(15+Math.random()*50)+"vh";f.style.setProperty("--x",(Math.random()*360-180)+"px");f.style.setProperty("--y",(Math.random()*360-180)+"px");f.style.background=["#ff1744","#ffeb3b","#00e5ff","#76ff03","#ff4081","#fff","#7c4dff"][Math.floor(Math.random()*7)];scene.appendChild(f);setTimeout(()=>f.remove(),1500)}}
+</script>
+</body>
+</html>
